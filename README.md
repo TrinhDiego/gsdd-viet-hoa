@@ -98,7 +98,7 @@ python3 tests/run_tests.py run     # cần Windows hoặc Wine
 1. Thay file trong `patch/`, sửa `version.json`, viết mục mới trong `CHANGELOG.md`.
 2. Chạy `python3 tools/build.py sync` để cập nhật README và trang web.
 3. Đẩy lên `main`, đợi GitHub Actions chạy xanh.
-4. Đẩy tag, ví dụ `git tag v1.0.9 && git push origin v1.0.9`. Actions tạo bản phát hành ở dạng nháp.
+4. Vào **Actions > Build và kiểm thử > Run workflow**, tích ô tạo bản Release nháp. Đẩy tag `v1.0.9` cũng cho kết quả như vậy.
 5. Xem lại bản nháp rồi bấm Publish.
 </details>
 

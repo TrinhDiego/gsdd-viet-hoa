@@ -6,6 +6,11 @@ on:
     tags: ["v*"]
   pull_request:
   workflow_dispatch:
+    inputs:
+      phat_hanh:
+        description: Tạo bản Release nháp sau khi kiểm thử đạt
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -79,9 +84,10 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
 
-  # Đẩy tag v* thì tạo bản phát hành ở dạng NHÁP. Chủ repo xem lại rồi mới bấm Publish.
+  # Bấm Run workflow có tích ô phát hành, hoặc đẩy tag v*, thì tạo bản phát hành ở dạng NHÁP.
+  # Chủ repo xem lại rồi mới bấm Publish. Nếu chưa có tag thì GitHub tạo tag lúc Publish.
   draft-release:
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.phat_hanh && github.ref == 'refs/heads/main')
     needs: [build, test-windows]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -98,8 +104,9 @@ jobs:
       - name: Tạo bản nháp
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.ref_name }}
+          GH_REPO: ${{ github.repository }}
         run: |
-          test "$TAG" = "v$(python3 -c 'import json; print(json.load(open("version.json"))["version"])')"
+          TAG="v$(python3 -c 'import json; print(json.load(open("version.json"))["version"])')"
+          if [ "$GITHUB_REF_TYPE" = tag ]; then test "$GITHUB_REF_NAME" = "$TAG"; fi
           (cd dist && sha256sum -c SHA256SUMS.txt)
-          gh release create "$TAG" dist/GSDD_VietHoa_PC.zip dist/*.xdelta dist/SHA256SUMS.txt --draft --title "Bản ${TAG#v}" --notes-file dist/RELEASE_NOTES.md
+          gh release create "$TAG" dist/GSDD_VietHoa_PC.zip dist/*.xdelta dist/SHA256SUMS.txt --draft --target "$GITHUB_SHA" --title "Bản ${TAG#v}" --notes-file dist/RELEASE_NOTES.md
