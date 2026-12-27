@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Vấn đề đã biết
+    url: https://github.com/TrinhDiego/gsdd-viet-hoa/blob/main/KNOWN_ISSUES.md
+    about: Xem trước khi báo lỗi, có thể đã có cách xử lý.

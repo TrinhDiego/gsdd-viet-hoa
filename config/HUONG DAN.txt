@@ -1,0 +1,93 @@
+GOLDEN SUN: DARK DAWN - VIỆT HOÁ v{{version}}
+Người dịch: {{translator}}
+Dành cho Windows 10/11, 64-bit. Không cần cài đặt hay chỉnh gì thêm.
+
+CÁCH CHƠI
+1. Giải nén cả thư mục này ra Desktop hoặc ổ D: (đừng chạy ngay trong file zip).
+2. Bấm đúp "Golden Sun Dark Dawn VH.exe" để mở launcher.
+3. Lần đầu: bấm "Chọn file game", hoặc kéo thả file game gốc của bạn vào launcher.
+   Cần bản: Golden Sun - Dark Dawn (USA) (En,Es), 256 MB, chưa patch, đuôi .nds
+   hoặc để nguyên trong file .zip. File .7z / .rar thì giải nén ra trước.
+   Launcher tự Việt hoá rồi vào game. Bộ này không kèm file game.
+4. Từ lần sau: mở launcher, bấm "Chơi ngay" hoặc nhấn Enter.
+
+Nếu Windows hiện "Windows protected your PC": file chạy này chưa có chữ ký số.
+Hãy đối chiếu mã SHA-256 ở trang tải trước. Đúng mã thì bấm More info > Run
+anyway. Không cần tắt phần mềm diệt virus. Không yên tâm thì dùng file .xdelta.
+Trang chính thức: https://github.com/{{repo}}
+
+TRONG LAUNCHER
+- Kiểu màn hình: dọc như NDS, hoặc ngang cho hình to và chữ dễ đọc hơn.
+- Cheat: gạt nút để bật, mặc định tắt hết.
+- Phím điều khiển: xem bảng phím.
+- Save và sao lưu: xem và khôi phục các bản sao lưu bằng một nút.
+Muốn đổi các mục này khi đang chơi: save, tắt game rồi mở lại launcher.
+
+PHÍM CHƠI
+  Mũi tên ........ di chuyển
+  X / Z .......... nút A / nút B
+  S / A .......... nút X / nút Y
+  Q / W .......... nút L / nút R
+  Enter .......... Start
+  Backspace ...... Select
+  Chuột .......... bút cảm ứng (bấm vào màn hình dưới)
+
+PHÍM TIỆN ÍCH
+  F10 ............ đổi chỗ màn trên và màn dưới
+  F11 ............ bật / tắt toàn màn hình
+  P .............. tạm dừng / chơi tiếp
+  Giữ Space ...... tua nhanh (tự tắt tiếng, thả ra có tiếng lại)
+  Shift+F1..F8 ... lưu nhanh
+  F1..F8 ......... mở lại bản lưu nhanh, bấm nhanh 2 LẦN (chống bấm nhầm)
+  F12 ............ hoàn tác nếu lỡ mở nhầm bản lưu nhanh
+  Alt+F4 ......... thoát (nhớ save trong game trước)
+
+CHEAT (không bắt buộc, mặc định tắt hết)
+Mở launcher, chọn Cheat, gạt nút muốn dùng rồi vào game.
+  Đầy tiền .................... bấm Backspace
+  Không gặp quái ngẫu nhiên ... giữ Z khi đi
+  Hồi đầy HP / PP ............. bấm Backspace + Q / Backspace + W
+  Luôn tung đòn đặc biệt ...... tự động khi chọn Tấn Công
+  Thắng trận luôn rơi đồ ...... tự động
+  Kinh nghiệm x128 ............ tự động
+  Đi xuyên tường .............. giữ X
+Trên tay cầm: Backspace là Select, Z là B, X là A, Q là L, W là R.
+- Tiền, đồ, kinh nghiệm đã lưu vào save thì tắt cheat cũng không mất đi. Save
+  trước khi bật cheat nằm trong "Save\Sao luu", tên bắt đầu bằng "truoc-cheat".
+- Đi xuyên tường có thể làm kẹt cốt truyện, dùng xong nên tắt.
+- Gặp lỗi khi đang bật cheat: tắt hết rồi thử lại trước khi báo lỗi.
+
+TAY CẦM
+Cắm tay cầm Xbox trước khi mở game là dùng được. Tay cầm khác: bấm F11, vào
+Config > Input and hotkeys để gán nút.
+
+SAVE
+- Nằm trong thư mục "Save". Muốn sang máy khác thì chép cả thư mục game.
+- Mỗi lần bạn lưu trong game, launcher giữ lại một bản. Cần lấy lại: tắt game,
+  mở launcher, vào "Save và sao lưu", bấm "Khôi phục".
+- Sau khi game báo "Đã lưu", đợi khoảng 5 giây rồi hãy tắt máy.
+- Mở lại bản lưu nhanh F1..F8 sẽ đưa cả save trong game về lúc đó.
+- Chơi tiếp save từ DeSmuME: chép file .dsv vào cạnh launcher trước lần chơi
+  đầu. Launcher sẽ hỏi rồi tự chuyển, file cũ vẫn giữ nguyên.
+
+LÊN BẢN VIỆT HOÁ MỚI
+1. Save trong game trước (bản lưu nhanh F1..F8 không dùng lại được).
+2. Chép file .xdelta mới vào, giữ lại file game gốc (.nds hoặc .zip).
+3. Mở launcher, bấm Chơi ngay, chọn "Có" khi được hỏi chơi tiếp save cũ.
+Chạy ổn rồi thì có thể xoá file GSDD_VietHoa .nds của bản cũ cho nhẹ máy.
+
+THƯỜNG GẶP
+- "File game chưa đúng": bạn đang dùng bản châu Âu, bản Nhật, hoặc file đã patch.
+- Luôn mở game bằng "Golden Sun Dark Dawn VH.exe", đừng mở thẳng melonDS.exe.
+- Game bị đứng hoặc lỗi lạ: bấm F11, vào Config > Emu settings, bỏ chọn
+  "Enable JIT recompiler" rồi mở lại game (tua sẽ chậm hơn).
+- Game chạy chậm: bấm F11, vào Config > Video settings, giảm Internal resolution
+  xuống 2x, hoặc chọn Software.
+- Khung thoại có vết cắt ngang: trong Video settings, để Internal resolution
+  ở mức 3x hoặc 2x, đừng tăng lên 4x.
+- Kiểu dọc mà muốn hai màn sát nhau: bấm F11, chọn View > Screen gap > 0 px.
+- Muốn về cài đặt ban đầu: xoá file melonDS\portable\melonDS.toml.
+- Đã quen tự patch: dùng file .xdelta với xdelta hoặc Rom Patcher JS như cũ.
+
+Bản dịch của người hâm mộ, phi lợi nhuận, không liên quan đến Nintendo hay Camelot.
+Giả lập melonDS 1.1 của melonDS team, giấy phép GPL v3 (xem thư mục melonDS).

@@ -1,0 +1,16 @@
+# Không bao giờ đưa game, BIOS hoặc save lên repo
+*.nds
+*.srl
+*.dsi
+*.sav
+*.dsv
+*.ml[0-9]
+bios*.bin
+firmware*.bin
+*.zip
+*.7z
+*.rar
+# Sinh ra khi build
+/build/
+/dist/
+__pycache__/

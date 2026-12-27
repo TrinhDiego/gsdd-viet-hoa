@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.xdelta binary
+*.png binary
+*.jpg binary
+*.webp binary
+*.woff2 binary
+*.ico binary
+third_party/** linguist-vendored
+docs/** linguist-documentation

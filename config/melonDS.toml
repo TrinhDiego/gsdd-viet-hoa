@@ -1,0 +1,69 @@
+LastROMFolder = "."
+LimitFPS = true
+
+[Emu]
+DirectBoot = true
+ConsoleType = 0
+
+[Screen]
+UseGL = true
+
+[3D]
+Renderer = 1
+[3D.GL]
+ScaleFactor = 3
+BetterPolygons = true
+HiresCoordinates = true
+
+[JIT]
+Enable = true
+
+[Mouse]
+Hide = true
+HideSeconds = 3
+
+[Instance0]
+SaveFilePath = "Save"
+SavestatePath = "Save"
+CheatFilePath = "Save"
+JoystickID = 0
+
+[Instance0.Window0]
+Enabled = true
+ScreenLayout = 1
+ScreenSizing = 0
+ScreenGap = 90
+ScreenFilter = true
+ShowOSD = true
+
+[Instance0.Keyboard]
+A = 88
+B = 90
+X = 83
+Y = 65
+L = 81
+R = 87
+Start = 16777220
+Select = 16777219
+Left = 16777234
+Up = 16777235
+Right = 16777236
+Down = 16777237
+HK_Pause = 80
+HK_FastForward = 32
+HK_SwapScreens = 16777273
+HK_FullscreenToggle = 16777274
+
+[Instance0.Joystick]
+A = 0
+B = 1
+X = 2
+Y = 3
+L = 4
+R = 5
+Select = 6
+Start = 7
+Up = 17891585
+Down = 16843012
+Left = 1114376
+Right = 65794

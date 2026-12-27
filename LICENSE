@@ -1,0 +1,41 @@
+MIT License
+
+Copyright (c) 2026 Đạt Capoo
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-------------------------------------------------------------------------------
+PHẠM VI ÁP DỤNG / SCOPE
+
+Giấy phép MIT ở trên chỉ áp dụng cho mã nguồn do dự án này viết: launcher/src,
+tools, tests, .github, HTML/CSS/JavaScript trong docs và các hình nền launcher
+trong launcher/res (sky.jpg, fg.png).
+
+KHÔNG áp dụng cho:
+- patch/*.xdelta: bản dịch phái sinh từ Golden Sun: Dark Dawn. Dự án không sở
+  hữu trò chơi nên không thể cấp phép phần này.
+- Ảnh chụp trong game ở docs/img/game-*.webp: thuộc về chủ sở hữu trò chơi.
+- Logo mèo Xiêm (assets/logo.png và các bản thu nhỏ): (c) Đạt Capoo, giữ toàn
+  quyền. Bản fork xin dùng logo khác.
+- third_party và font trong docs/fonts: theo giấy phép riêng, xem
+  THIRD_PARTY_NOTICES.md.
+
+The MIT license above covers only the source code written for this project.
+It does not cover the translation patch, in-game screenshots, the logo, or
+third-party components.

@@ -1,0 +1,44 @@
+{
+  "version": "1.0.8",
+  "date": "2026-12-27",
+  "launcher": "3.0.0",
+  "translator": "Đạt Capoo",
+  "repo": "TrinhDiego/gsdd-viet-hoa",
+  "base": {
+    "name": "Golden Sun - Dark Dawn (USA) (En,Es)",
+    "code": "BO5E",
+    "size": 268435456,
+    "crc32": "508420e7",
+    "sha1": "298541e857fff37c29f45c043e50d3ae7da00015",
+    "sha256": ""
+  },
+  "output_size": 268435456,
+  "patches": [
+    {
+      "version": "1.0.8",
+      "file": "GSDD_VietHoa_v1.0.8.xdelta",
+      "patch_sha256": "f3c2ea1de9c937d1b8a3b91b13713dd367fd6c4bcc6504124d7b9f2ef48493ab",
+      "output_sha256": "b07b048f5675dabe4c0e808a02928b53de6598e58e7df0e1a52a15ab51af15eb"
+    },
+    {
+      "version": "1.0.7",
+      "patch_sha256": "db0b98a574cf7df8096ab26601c6c23ff80195a0ea996b55ae33af825c5f0925",
+      "output_sha256": "19f95c6da7fe44e5965e8f92a62ceee47e02bf909f606b9bbe1121ac183afede"
+    },
+    {
+      "version": "1.0.6",
+      "patch_sha256": "9e21266b10099580543c21509d2d169367e7cdc2b94db2ad7fd82d4e0d6060aa",
+      "output_sha256": "130ccde10f7e3b3f9948890162cd4fe3648ee8e543703631d33133a55ca5a98d"
+    },
+    {
+      "version": "1.0.5",
+      "patch_sha256": "38681b9c5a7cbae12d1c3140bc577b582858315e13d849e78d20d6e345448e05",
+      "output_sha256": "483982693133aab40a102fabfe2523ce81745ee9fccc5dc0932ca0a38db6cdd6"
+    }
+  ],
+  "melonds": {
+    "version": "1.1",
+    "url": "https://github.com/melonDS-emu/melonDS/releases/download/1.1/melonDS-1.1-windows-x86_64.zip",
+    "sha256": "9f3f8a244103be20b5b657af5b0ed1b2a66bb20a7181476a6d294c9a53d4f8c8"
+  }
+}

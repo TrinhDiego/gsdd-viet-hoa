@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://trinhdiego.github.io/gsdd-viet-hoa/sitemap.xml

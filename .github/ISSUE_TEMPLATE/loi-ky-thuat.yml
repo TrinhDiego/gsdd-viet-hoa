@@ -1,0 +1,46 @@
+name: Lỗi kỹ thuật
+description: Launcher, giả lập, save, cài đặt hoặc game bị treo
+labels: [lỗi kỹ thuật]
+body:
+  - type: markdown
+    attributes:
+      value: Xin đừng gửi ROM hoặc link tải ROM. Nếu mất save, đừng chơi tiếp vội, hãy giữ nguyên thư mục `Save`.
+  - type: textarea
+    id: mota
+    attributes:
+      label: Chuyện gì xảy ra?
+      description: Kể theo thứ tự các bước bạn đã làm. Có ảnh chụp hoặc nguyên văn thông báo thì càng tốt.
+    validations:
+      required: true
+  - type: input
+    id: ban
+    attributes:
+      label: Bản dịch
+      description: Xem ở góc dưới bên phải launcher.
+      placeholder: v1.0.8
+    validations:
+      required: true
+  - type: dropdown
+    id: may
+    attributes:
+      label: Bạn chơi trên
+      options: [Windows 11, Windows 10, Mac, Android, iPhone hoặc iPad, Khác]
+    validations:
+      required: true
+  - type: input
+    id: gialap
+    attributes:
+      label: Giả lập và phiên bản
+      description: Bỏ trống nếu dùng bộ Windows của dự án.
+  - type: dropdown
+    id: cheat
+    attributes:
+      label: Có bật cheat không?
+      options: [Không, Có]
+    validations:
+      required: true
+  - type: textarea
+    id: them
+    attributes:
+      label: Thông tin thêm
+      description: Đang ở đoạn nào trong game, máy dùng phần mềm diệt virus nào...
