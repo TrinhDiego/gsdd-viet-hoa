@@ -22,7 +22,7 @@
 
 ## Chưa kiểm chứng đủ
 
-- Tắt tiếng khi giữ Space: viết theo tài liệu của Windows, chưa có báo cáo từ nhiều loại máy và loa.
+- Tắt tiếng khi giữ Space, lưu nhanh và khôi phục save: đã thử trên một máy Windows, chưa có báo cáo từ các máy khác.
 - Tay cầm Xbox: gán nút theo mặc định của melonDS, chưa thử trên tay cầm thật.
 - Chưa chơi hết cốt truyện với bản 1.0.8. Phần đầu game đã được thử: hội thoại, menu, lưu, tải và một trận đánh.
 - Vá game trên trình duyệt điện thoại, chơi bằng Delta và melonDS Android: chưa thử trên máy thật.
