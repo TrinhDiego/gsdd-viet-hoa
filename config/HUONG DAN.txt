@@ -65,16 +65,20 @@ SAVE
 - Nằm trong thư mục "Save". Muốn sang máy khác thì chép cả thư mục game.
 - Mỗi lần bạn lưu trong game, launcher giữ lại một bản. Cần lấy lại: tắt game,
   mở launcher, vào "Save và sao lưu", bấm "Khôi phục".
-- Sau khi game báo "Đã lưu", đợi khoảng 5 giây rồi hãy tắt máy.
+- Sau khi game báo "Đã lưu", đợi khoảng 5 giây rồi hãy tắt máy
+  hoặc mở bản lưu nhanh.
 - Mở lại bản lưu nhanh F1..F8 sẽ đưa cả save trong game về lúc đó.
 - Chơi tiếp save từ DeSmuME: chép file .dsv vào cạnh launcher trước lần chơi
   đầu. Launcher sẽ hỏi rồi tự chuyển, file cũ vẫn giữ nguyên.
 
-LÊN BẢN VIỆT HOÁ MỚI
+LÊN BẢN MỚI
 1. Save trong game trước (bản lưu nhanh F1..F8 không dùng lại được).
-2. Chép file .xdelta mới vào, giữ lại file game gốc (.nds hoặc .zip).
-3. Mở launcher, bấm Chơi ngay, chọn "Có" khi được hỏi chơi tiếp save cũ.
-Chạy ổn rồi thì có thể xoá file GSDD_VietHoa .nds của bản cũ cho nhẹ máy.
+2. Tải bộ mới, giải nén ra một thư mục khác.
+3. Chép thư mục "Save" và file game gốc (.nds hoặc .zip) từ thư mục cũ sang.
+4. Mở launcher mới, bấm Chơi ngay, chọn "Có" khi được hỏi chơi tiếp save cũ.
+Chỉ chép file .xdelta mới vào bộ cũ thì game vẫn lên bản mới, nhưng launcher
+vẫn là bản cũ.
+Chơi ổn rồi hãy xoá thư mục cũ.
 
 THƯỜNG GẶP
 - "File game chưa đúng": bạn đang dùng bản châu Âu, bản Nhật, hoặc file đã patch.

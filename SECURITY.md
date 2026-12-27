@@ -4,6 +4,8 @@
 
 Dùng nút **Report a vulnerability** trong tab Security của repo để báo riêng. Đừng mở Issue công khai cho lỗi có thể bị lợi dụng. Dự án do một người làm lúc rảnh, thường trả lời trong vòng một tuần.
 
+Nếu bạn không thấy nút đó, hãy mở Issue xin cách liên hệ, đừng ghi chi tiết lỗi.
+
 Phạm vi: launcher, công cụ build và trang web. Lỗi của melonDS xin báo cho [melonDS](https://github.com/melonDS-emu/melonDS/issues).
 
 ## Launcher làm gì trên máy bạn
@@ -26,4 +28,4 @@ Bạn không cần và không nên tắt phần mềm diệt virus. Nếu nó c�
 
 ## Tự build
 
-Mã nguồn và mọi thư viện đều nằm trong repo ở phiên bản cố định. Cách build có trong README. GitHub Actions build bộ phát hành từ chính mã nguồn này.
+Mã nguồn launcher, XZ Embedded và zlib nằm trong repo ở phiên bản cố định. melonDS 1.1 được tải từ trang chính thức lúc đóng gói, sai mã SHA-256 thì dừng. Cách build có trong README. GitHub Actions build bộ phát hành từ chính mã nguồn này.

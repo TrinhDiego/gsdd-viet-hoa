@@ -42,16 +42,19 @@ static void vol_mute(BOOL m){ for(int i=0;i<nvol;i++) ISimpleAudioVolume_SetMute
 
 // ---------- trong lúc game chạy ----------
 // Tắt tiếng khi giữ Space, chặn bấm nhầm F1-F8, và sao lưu mỗi khi người chơi lưu game.
-static void game_loop(HANDLE proc, DWORD pid, HWND tst, const wchar_t *rom){
+static void notice(HWND *t, DWORD *t0, const wchar_t *s){ if(*t) DestroyWindow(*t); *t=toast(s); *t0=0; } // hiện khi cửa sổ game ở phía trước
+static void game_loop(HANDLE proc, DWORD pid, int cheats, const wchar_t *rom){
     BOOL com=SUCCEEDED(CoInitializeEx(NULL,COINIT_MULTITHREADED));
-    DWORD t0=0,up=0,look=0,last=0,hold=0,seen=0,chg=0; BOOL muted=FALSE,ready=FALSE,hk=FALSE; int lk=0; MSG m; wchar_t sv[MAXP+8]; save_path(rom,sv);
+    DWORD t0=0,up=0,look=0,last=0,hold=0,seen=0,chg=0; BOOL muted=FALSE,ready=FALSE,hk=FALSE,told=FALSE; HWND tst=NULL; int lk=0; MSG m; wchar_t sv[MAXP+8]; save_path(rom,sv);
     WIN32_FILE_ATTRIBUTE_DATA f; FILETIME done={0,0},cur={0,0}; if(GetFileAttributesExW(sv,GetFileExInfoStandard,&f)) done=cur=f.ftLastWriteTime;
+    if(cheats){ wchar_t s[64]; _snwprintf(s,63,L"Đang bật %d cheat",cheats); s[63]=0; notice(&tst,&t0,s); }
     while(WaitForSingleObject(proc,10)==WAIT_TIMEOUT){
         // F1-F8 (mở bản lưu nhanh) chỉ có tác dụng khi bấm nhanh hai lần, vì mở bản cũ sẽ ghi đè save mới. Shift+F1-F8 để lưu thì không đổi.
         while(PeekMessageW(&m,NULL,0,0,PM_REMOVE)) if(m.message!=WM_HOTKEY) DispatchMessageW(&m); else if(hk){
             int k=(int)m.wParam;
             if(k==lk&&m.time-last<700){
-                backup(rom); for(int i=1;i<=8;i++) UnregisterHotKey(NULL,i);
+                lk=0; if(!keep_before_load(rom)){ notice(&tst,&t0,L"Chưa sao lưu được save nên chưa mở bản lưu nhanh"); continue; }
+                for(int i=1;i<=8;i++) UnregisterHotKey(NULL,i);
                 hk=FALSE; hold=GetTickCount(); lk=0; INPUT in[2]; memset(in,0,sizeof in);
                 in[0].type=in[1].type=INPUT_KEYBOARD; in[0].ki.wVk=in[1].ki.wVk=VK_F1+k-1; in[0].ki.wScan=in[1].ki.wScan=MapVirtualKeyW(VK_F1+k-1,MAPVK_VK_TO_VSC); in[1].ki.dwFlags=KEYEVENTF_KEYUP; SendInput(2,in,sizeof in[0]);
             } else { lk=k; last=m.time; }
@@ -70,10 +73,14 @@ static void game_loop(HANDLE proc, DWORD pid, HWND tst, const wchar_t *rom){
         if(now-seen>1000){
             seen=now; if(GetFileAttributesExW(sv,GetFileExInfoStandard,&f)){
                 if(CompareFileTime(&f.ftLastWriteTime,&cur)){ cur=f.ftLastWriteTime; chg=now; }
-                else if(CompareFileTime(&cur,&done)&&now-chg>=2000&&backup(rom)!=BK_FAIL) done=cur;
+                else if(CompareFileTime(&cur,&done)&&now-chg>=2000){
+                    if(backup(rom)!=BK_FAIL){ done=cur; told=FALSE; }
+                    else { seen=now; if(!told){ told=TRUE; notice(&tst,&t0,L"Không sao lưu được save, kiểm tra ổ đĩa còn chỗ"); } }
+                }
             }
         }
     }
+    if(tst) DestroyWindow(tst);
     if(hk) for(int i=1;i<=8;i++) UnregisterHotKey(NULL,i);
     if(com){ if(muted) vol_mute(FALSE); vol_free(); CoUninitialize(); }
 }
@@ -89,7 +96,7 @@ static void clean_temp(void){
 #ifndef GSDD_TEST
 int WINAPI WinMain(HINSTANCE a,HINSTANCE b,LPSTR c,int d){
     (void)a;(void)b;(void)c;(void)d; SetDefaultDllDirectories(LOAD_LIBRARY_SEARCH_SYSTEM32);
-    DWORD n=GetModuleFileNameW(NULL,root,MAXP); if(!n||n>=1500){ root[0]=0; msg(MB_ICONERROR,L"Đường dẫn tới thư mục này quá dài. Hãy chép nó ra Desktop rồi mở lại."); return 1; }
+    DWORD n=GetModuleFileNameW(NULL,root,MAXP); if(!n||n>=190){ root[0]=0; msg(MB_ICONERROR,L"Đường dẫn tới thư mục này quá dài. Hãy chép nó ra Desktop rồi mở lại."); return 1; }
     *wcsrchr(root,L'\\')=0; SetCurrentDirectoryW(root);
     HANDLE mx=CreateMutexW(NULL,TRUE,L"GSDD_VH_Launcher"); if(mx&&GetLastError()==ERROR_ALREADY_EXISTS){
         HWND o=FindWindowW(L"gsddlauncher",NULL); if(o){ ShowWindow(o,SW_RESTORE); SetForegroundWindow(o); }
@@ -110,6 +117,10 @@ int WINAPI WinMain(HINSTANCE a,HINSTANCE b,LPSTR c,int d){
     _snwprintf(cmd,MAXP*3-1,L"\"%ls\" -f \"%ls\"",exe,name);
     STARTUPINFOW si={sizeof si}; PROCESS_INFORMATION pi;
     if(!CreateProcessW(exe,cmd,NULL,NULL,FALSE,0,NULL,root,&si,&pi)){ msg(MB_ICONERROR,L"Không mở được melonDS (lỗi %lu).\n\nHãy giải nén lại bộ cài từ file zip rồi thử lại.",GetLastError()); return 1; }
-    CloseHandle(pi.hThread); game_loop(pi.hProcess,pi.dwProcessId,nc?toast(nc):NULL,rom); backup(rom); CloseHandle(pi.hProcess); return 0;
+    CloseHandle(pi.hThread); game_loop(pi.hProcess,pi.dwProcessId,nc,rom); CloseHandle(pi.hProcess);
+    n=(DWORD)backup(rom);
+    if(n==BK_FAIL) msg(MB_ICONWARNING,L"Chưa sao lưu được save của lần chơi này.\n\nSave chính vẫn nằm trong thư mục Save. Hãy kiểm tra ổ đĩa còn chỗ trống, và chép thư mục Save ra chỗ khác cho chắc.");
+    else if(n==BK_BAD) msg(MB_ICONWARNING,L"File save có vẻ đã hỏng sau lần chơi này.\n\nHãy mở lại launcher, vào \"Save và sao lưu\" để khôi phục bản gần nhất.");
+    return 0;
 }
 #endif

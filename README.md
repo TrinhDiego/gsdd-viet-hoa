@@ -14,11 +14,13 @@ Phiên bản <!-- version -->1.0.8<!-- /version --> · <!-- date -->27/12/2026<!
 
 ## Chơi trên Windows
 
-Cần Windows 10 hoặc 11 bản 64-bit và khoảng 600 MB trống.
+Cần Windows 10 hoặc 11 bản 64-bit và khoảng 1 GB trống cho lần đầu.
 
 1. Tải `GSDD_VietHoa_PC.zip` rồi giải nén ra Desktop hoặc ổ D. Đừng chạy ngay trong file zip.
 2. Mở `Golden Sun Dark Dawn VH.exe`, kéo thả file game của bạn vào (`.nds` hoặc `.zip`).
 3. Bấm **Chơi ngay**. Lần đầu mất chưa tới một phút để vá, các lần sau vào thẳng game.
+
+**Đang dùng bộ cũ?** Giải nén bộ mới ra chỗ khác, chép thư mục `Save` và file game gốc từ bộ cũ sang, rồi mở launcher mới. Chỉ chép file `.xdelta` thì game vẫn lên bản mới, nhưng launcher vẫn là bản cũ.
 
 Launcher lo phần còn lại: giả lập đã chỉnh sẵn, bàn phím và tay cầm Xbox đã gán nút, giữ Space để tua nhanh. Cheat có sẵn nhưng tắt hết.
 
@@ -45,7 +47,7 @@ Không cần tắt phần mềm diệt virus. Nếu chưa yên tâm, dùng file 
 ## Save của bạn
 
 - Mỗi lần bạn lưu trong game, launcher giữ thêm một bản. Lỡ hỏng thì vào **Save và sao lưu** để lấy lại.
-- Khôi phục, bật cheat hay lên bản dịch mới đều giữ lại save đang có trước.
+- Khôi phục, bật cheat hay lên bản dịch mới đều giữ lại save đang có trước. Không giữ được thì launcher dừng lại và báo.
 - Đang chơi dở trên DeSmuME? Đặt file `.dsv` cạnh launcher trước lần chơi đầu, launcher sẽ hỏi rồi chuyển giúp.
 
 Có hai điều nên biết về bản lưu nhanh và lúc tắt máy, ghi trong [KNOWN_ISSUES.md](KNOWN_ISSUES.md).
@@ -79,7 +81,7 @@ python3 tests/run_tests.py build   # kiểm thử, dùng dữ liệu giả
 python3 tests/run_tests.py run     # cần Windows hoặc Wine
 ```
 
-`tools/build.py pack` tải melonDS 1.1 từ trang chính thức và chỉ nhận đúng mã SHA-256 đã ghi. Các thư viện khác nằm sẵn trong `third_party/`. Cùng một mã nguồn và cùng phiên bản mingw-w64 sẽ cho ra file giống hệt nhau.
+`tools/build.py pack` tải melonDS 1.1 từ trang chính thức và chỉ nhận đúng mã SHA-256 đã ghi. XZ Embedded và zlib nằm sẵn trong `third_party/`. Với cùng phiên bản mingw-w64, file `.exe` build ra giống hệt bản phát hành. File `.zip` có thể khác mã vì mỗi máy nén một kiểu, nên hãy so `.exe` bên trong. Mã của nó có trong ghi chú phát hành.
 
 | Thư mục | Nội dung |
 |---|---|

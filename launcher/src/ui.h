@@ -168,7 +168,7 @@ static void draw(HDC d){
             float v=U.an[i]; rra(g,R(x+306,y+16,44,24),12,A(mix(C_OFF,C_GOLD,v)),0); void *b; GdipCreateSolidFill(A(mix(0xF6F3EA,0x2A1F08,v)),&b); GdipFillEllipse(g,b,(x+309+20*v)*U.s,(y+19)*U.s,18*U.s,18*U.s); GdipDeleteBrush(b); }
         int n=cheats_n(); if(n) _snwprintf(s,255,L"Đang bật %d cheat",n); else wcscpy(s,L"Đang tắt hết"); tx(d,U.f13,n?C_GOLD:C_MUT,R(40,468,300,44),DT_LEFT,s); button(g,d,I_ALLOFF,L"Tắt hết",FALSE); button(g,d,I_DONE,L"Xong",TRUE);
     } else if(U.page==P_KEYS){
-        static const wchar_t *const K[2][9][2]={{{L"← ↑ ↓ →",L"Di chuyển"},{L"X",L"Nút A (chọn, nói chuyện)"},{L"Z",L"Nút B (huỷ, chạy)"},{L"S",L"Nút X"},{L"A",L"Nút Y"},{L"Q|W",L"Nút L / nút R"},{L"Enter",L"Start"},{L"Backspace",L"Select"},{L"Chuột",L"Bút cảm ứng, bấm màn dưới"}},
+        static const wchar_t *const K[2][9][2]={{{L"Mũi tên",L"Di chuyển"},{L"X",L"Nút A (chọn, nói chuyện)"},{L"Z",L"Nút B (huỷ, chạy)"},{L"S",L"Nút X"},{L"A",L"Nút Y"},{L"Q|W",L"Nút L / nút R"},{L"Enter",L"Start"},{L"Backspace",L"Select"},{L"Chuột",L"Bút cảm ứng, bấm màn dưới"}},
             {{L"Giữ Space",L"Tua nhanh, tự tắt tiếng"},{L"P",L"Tạm dừng / chơi tiếp"},{L"F11",L"Bật / tắt toàn màn hình"},{L"F10",L"Đổi chỗ hai màn"},{L"Shift|F1–F8",L"Lưu nhanh"},{L"F1–F8",L"Bấm 2 lần để mở lại"},{L"F12",L"Hoàn tác khi mở nhầm"},{L"Alt|F4",L"Thoát, nhớ save trước"},{L"Tay cầm",L"Xbox: A B X Y đúng tên"}}};
         for(int c=0;c<2;c++){ float x=c?418:36; tx(d,U.f14b,C_GOLD,R(x+4,82,300,26),DT_LEFT,c?L"Tiện ích":L"Chơi game"); rra(g,R(x,112,366,9*37+12),12,0xF220233D,0); for(int i=0;i<9;i++) keyline(g,d,x,119+37*i,K[c][i][0],K[c][i][1]); }
         button(g,d,I_DONE,L"Xong",TRUE);
@@ -230,6 +230,7 @@ static void ui_wait(HANDLE t){ // mỗi vòng chỉ xử lý một thông điệ
 }
 static void play(void){
     static BOOL in; if(in) return; in=TRUE; if(U.page!=P_HOME) go(P_HOME);
+    if(game_running()){ msg(MB_ICONINFORMATION,L"melonDS trong thư mục này đang chạy.\n\nHãy lưu và tắt game trước, để tránh ghi đè save."); in=FALSE; return; }
     wchar_t rom[MAXP]=L""; if(find_game(rom)&&ensure_save(rom)&&(backup(rom)!=BK_FAIL||msg(MB_YESNO|MB_ICONWARNING|MB_DEFBUTTON2,L"Không sao lưu được save.\n\nHãy kiểm tra ổ đĩa còn chỗ trống. Vẫn vào game?")==IDYES)){ ensure_cheat(rom); wcscpy(U.rom,rom); U.ret=1; DestroyWindow(U.h); } else { ui_scan(); inval(); }
     in=FALSE;
 }

@@ -35,21 +35,25 @@ static const release *release_named(const wchar_t *file){ int v[4]; parse_versio
 static BOOL readat(HANDLE h, LONGLONG o, void *b, DWORD n){ LARGE_INTEGER l; l.QuadPart=o; DWORD g=0; return SetFilePointerEx(h, l, NULL, FILE_BEGIN) && ReadFile(h, b, n, &g, NULL) && g==n; }
 
 // Tìm file .nds đầu tiên (trên 1 MB) trong zip, giải nén ra dst và đối chiếu CRC32.
+// VC_NOROM: zip lành nhưng không có ROM. VC_BADZIP: zip hỏng, thiếu, có mật khẩu hoặc không mở được.
 static int zip_rom(const wchar_t *zp, const wchar_t *dst, volatile LONG *prog, volatile LONG *cancel){
-    HANDLE o=INVALID_HANDLE_VALUE, h=CreateFileW(zp, GENERIC_READ, FILE_SHARE_READ, NULL, OPEN_EXISTING, 0, NULL); if(h==INVALID_HANDLE_VALUE) return VC_NOROM;
-    enum { B=1<<20 }; int ret=VC_NOROM; BYTE *t=NULL, *cd=NULL, *in=malloc(B), *ou=malloc(B); LARGE_INTEGER z; z_stream s; int si=0; memset(&s, 0, sizeof s);
+    HANDLE o=INVALID_HANDLE_VALUE, h=CreateFileW(zp, GENERIC_READ, FILE_SHARE_READ, NULL, OPEN_EXISTING, 0, NULL); if(h==INVALID_HANDLE_VALUE) return VC_BADZIP;
+    enum { B=1<<20 }; int ret=VC_BADZIP; BYTE *t=NULL, *cd=NULL, *in=malloc(B), *ou=malloc(B); LARGE_INTEGER z; z_stream s; int si=0; memset(&s, 0, sizeof s);
     if(!in || !ou || !GetFileSizeEx(h, &z) || z.QuadPart<22) goto end;
     DWORD tn=z.QuadPart>65557?65557:(DWORD)z.QuadPart; t=malloc(tn); if(!t || !readat(h, z.QuadPart-tn, t, tn)) goto end;
     int e=(int)tn-22; while(e>=0 && U32(t+e)!=0x06054b50) e--;
     if(e<0) goto end;
-    DWORD cs=U32(t+e+12), co=U32(t+e+16), cnt=U16(t+e+10); if(!cs || cs>16*1024*1024) goto end;
+    DWORD cs=U32(t+e+12), co=U32(t+e+16), cnt=U16(t+e+10); if(!cnt) ret=VC_NOROM;
+    if(!cs || cs>16*1024*1024) goto end;
     cd=malloc(cs); if(!cd || !readat(h, co, cd, cs)) goto end;
-    for(DWORD c=0, i=0; i<cnt && c+46<=cs && U32(cd+c)==0x02014b50; i++){
+    DWORD i=0; BOOL odd=FALSE;
+    for(DWORD c=0; i<cnt && c+46<=cs && U32(cd+c)==0x02014b50; i++){
         BYTE *q=cd+c; DWORD fl=U16(q+8), m=U16(q+10), crc=U32(q+16), cz=U32(q+20), us=U32(q+24), nl=U16(q+28), lo=U32(q+42);
         if(nl>cs-c-46) break;
         c+=46+nl+U16(q+30)+U16(q+32);
-        if(nl<5 || _strnicmp((char*)q+46+nl-4, ".nds", 4) || us<ZIP_MIN || us>512u*1024*1024 || (fl&1) || (m!=0 && m!=8)) continue;
-        BYTE lh[30]; if(!readat(h, lo, lh, 30) || U32(lh)!=0x04034b50) break;
+        if(nl<5 || _strnicmp((char*)q+46+nl-4, ".nds", 4) || us<ZIP_MIN || us>512u*1024*1024) continue;
+        if((fl&1) || (m!=0 && m!=8)){ odd=TRUE; continue; }
+        BYTE lh[30]; if(!readat(h, lo, lh, 30) || U32(lh)!=0x04034b50) goto end;
         LONGLONG p=(LONGLONG)lo+30+U16(lh+26)+U16(lh+28); DWORD left=cz, out=0, ck=0;
         o=CreateFileW(dst, GENERIC_WRITE, 0, NULL, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL); if(o==INVALID_HANDLE_VALUE){ ret=io_error(); goto end; }
         if(m==8){ if(inflateInit2(&s, -15)!=Z_OK){ ret=VC_IO; goto end; } si=1; }
@@ -67,8 +71,9 @@ static int zip_rom(const wchar_t *zp, const wchar_t *dst, volatile LONG *prog, v
             ck=crc32(ck, ou, g); if(g && (!WriteFile(o, ou, g, &w, NULL) || w!=g)){ ret=io_error(); goto end; }
             out+=g; *prog=(LONG)((LONGLONG)out*300/us); if(zr==Z_STREAM_END && out<us) goto end;
         }
-        ret=ck==crc?VC_OK:VC_NOROM; goto end;
+        ret=ck==crc?VC_OK:VC_BADZIP; goto end;
     }
+    if(i==cnt && !odd) ret=VC_NOROM;
 end:
     if(si) inflateEnd(&s);
     if(o!=INVALID_HANDLE_VALUE) CloseHandle(o);
@@ -167,7 +172,7 @@ static BOOL find_game(wchar_t *rom){
     char sh[65]; sha256(p, n, sh); BOOL match=FALSE; for(int i=0;i<NRELEASES;i++) if(!strcmp(sh, RELEASES[i].patch)){ rel=&RELEASES[i]; match=TRUE; }
     if(rel && !match){ free(p); msg(MB_ICONERROR, L"File bản dịch bị hỏng hoặc tải thiếu:\n%ls\n\nHãy tải lại từ trang chính thức.", base(pf)); return FALSE; }
 
-    int ret=VC_NOROM; BOOL seen=FALSE, small=FALSE; wchar_t q[MAXP], r[MAXP], ex[MAXP+8]; char code[5]="";
+    int ret=VC_NOROM; BOOL seen=FALSE, small=FALSE; wchar_t q[MAXP], r[MAXP], ex[MAXP+8]; fname zbad={0}; char code[5]="";
     // Thử các file .nds trước, sau đó tới ROM trong file .zip.
     for(int zip=0; zip<2 && ret!=VC_OK && ret!=VC_CANCEL && ret!=VC_BADPATCH && ret!=VC_NOSPACE && ret!=VC_IO; zip++){
         join(q, root, zip?L"*.zip":L"*.nds"); h=FindFirstFileW(q, &fd); if(h==INVALID_HANDLE_VALUE) continue;
@@ -175,7 +180,7 @@ static BOOL find_game(wchar_t *rom){
             if((fd.dwFileAttributes&FILE_ATTRIBUTE_DIRECTORY) || !_wcsnicmp(fd.cFileName, L"GSDD_VietHoa", 12)) continue; // bỏ qua file do launcher tạo và bộ cài
             join(r, root, fd.cFileName); if(disk_free()<(ULONGLONG)OUT_SIZE*(zip?2:1)+16*1024*1024){ small=TRUE; break; }
             memset(&job, 0, sizeof job); job.p=p; job.n=n; job.tmp=tmp; job.rel=rel; job.rom=r; if(zip){ join(ex, root, L"~rom_tam.tmp"); job.rom=ex; job.zip=r; }
-            int k=run_job(job_patch); if(k!=VC_NOROM){ ret=k; seen=TRUE; memcpy(code, job.code, 5); }
+            int k=run_job(job_patch); if(k==VC_BADZIP) wcscpy(zbad, fd.cFileName); else if(k!=VC_NOROM){ ret=k; seen=TRUE; memcpy(code, job.code, 5); }
         }while((ret==VC_NOROM || ret==VC_WRONGROM || ret==VC_BADOUT) && FindNextFileW(h, &fd));
         FindClose(h);
     }
@@ -189,6 +194,7 @@ static BOOL find_game(wchar_t *rom){
     if(ret==VC_IO){ msg(MB_ICONERROR, L"Không tạo được file game Việt hoá vì lỗi đọc hoặc ghi ổ đĩa.\n\nHãy thử chép cả thư mục sang chỗ khác, ví dụ Desktop, rồi mở lại."); return FALSE; }
     if(ret==VC_BADPATCH){ msg(MB_ICONERROR, L"File bản dịch bị hỏng:\n%ls\n\nHãy tải lại từ trang chính thức.", base(pf)); return FALSE; }
     if(seen){ msg(MB_ICONWARNING, L"File game chưa đúng nên chưa Việt hoá được.\n\n%ls\n\n" NEED_ROM, why_wrong()); return FALSE; }
+    if(zbad[0]){ msg(MB_ICONWARNING, L"Không lấy được game từ file zip:\n%ls\n\nFile zip bị hỏng, chép thiếu hoặc có mật khẩu. Hãy tự giải nén để lấy file .nds, rồi kéo thả file đó vào đây.", zbad); return FALSE; }
     if(bad){ msg(MB_ICONWARNING, L"File game Việt hoá bị thay đổi hoặc hỏng:\n%ls\n\nHãy đặt lại file game gốc vào thư mục này rồi bấm Chơi ngay, launcher sẽ tạo lại. Save của bạn không bị ảnh hưởng.", base(out)); return FALSE; }
     if(has(L"*.7z") || has(L"*.rar")) msg(MB_ICONINFORMATION, L"File game đang nằm trong file .7z hoặc .rar.\n\nHãy giải nén để lấy file .nds, đặt cạnh launcher rồi thử lại.");
     else msg(MB_ICONINFORMATION, L"Chưa thấy file game.\n\nHãy kéo thả file game gốc (.nds hoặc .zip) vào cửa sổ này.\n\n" NEED_ROM);

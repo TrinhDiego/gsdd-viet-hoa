@@ -165,7 +165,9 @@ Không kèm file game. Cần bản {v["base"]["name"]}, chưa patch.
 
 {changelog_section(v["version"])}
 
-Mã SHA-256 nằm trong `SHA256SUMS.txt`.
+Mã SHA-256 của hai file trên nằm trong `SHA256SUMS.txt`. Mã của `{EXE}` bên trong bộ Windows, để đối chiếu khi tự build:
+
+`{sha256(BUILD / EXE)}`
 """
 
 

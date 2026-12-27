@@ -40,6 +40,8 @@ def make():
     ok = (FX / "ok.xdelta").read_bytes()
     bad = bytearray(ok)
     bad[len(bad) // 2] ^= 0x55
+    for f in sorted((B.ROOT / "tests/data").glob("*.xdelta")):  # patch từng làm văng bộ giải mã
+        shutil.copy(f, FX)
     w("hong.xdelta", bad), w("cut.xdelta", ok[:len(ok) * 2 // 3])
     for name, kind in (("goc.zip", zipfile.ZIP_DEFLATED), ("goc-store.zip", zipfile.ZIP_STORED)):
         with zipfile.ZipFile(FX / name, "w", kind) as z:

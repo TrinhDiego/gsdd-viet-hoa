@@ -2,7 +2,7 @@
 #pragma once
 #include "xz.h"
 #include <zlib.h>
-enum { VC_OK=0, VC_BADPATCH=1, VC_WRONGROM=2, VC_IO=3, VC_CANCEL=4, VC_NOROM=5, VC_NOSPACE=6, VC_BADOUT=7 };
+enum { VC_OK=0, VC_BADPATCH=1, VC_WRONGROM=2, VC_IO=3, VC_CANCEL=4, VC_NOROM=5, VC_NOSPACE=6, VC_BADOUT=7, VC_BADZIP=8 };
 static int io_error(void){ DWORD e=GetLastError(); return e==ERROR_DISK_FULL||e==ERROR_HANDLE_DISK_FULL?VC_NOSPACE:VC_IO; }
 typedef struct { BYTE op1,s1,m1,op2,s2,m2; } vcode; // op: 0 noop 1 add 2 run 3 copy
 static vcode vt[256];
@@ -28,11 +28,11 @@ static BYTE *section(rd *r, DWORD len, int comp, struct xz_dec **x, DWORD *out){
     if(!comp) memcpy(o,s.p,n);
     else {
         if(!*x) *x=xz_dec_init(XZ_DYNALLOC,VMAX);
-        struct xz_buf b={ s.p,0,(size_t)(s.e-s.p),o,0,n }; int stall=0;
-        while(*x&&b.out_pos<n&&stall<2){ size_t a=b.in_pos,c=b.out_pos; enum xz_ret q=xz_dec_run(*x,&b); if(q!=XZ_OK&&q!=XZ_UNSUPPORTED_CHECK&&q!=XZ_STREAM_END) break; stall=(a==b.in_pos&&c==b.out_pos)?stall+1:0; }
+        struct xz_buf b={ s.p,0,(size_t)(s.e-s.p),o,0,n }; int stall=0,err=0;
+        while(*x&&b.out_pos<n&&stall<2){ size_t a=b.in_pos,c=b.out_pos; enum xz_ret q=xz_dec_run(*x,&b); if(q!=XZ_OK&&q!=XZ_UNSUPPORTED_CHECK&&q!=XZ_STREAM_END){ err=1; break; } stall=(a==b.in_pos&&c==b.out_pos)?stall+1:0; }
         // nạp nốt các byte đồng bộ còn lại của phần này
-        for(int k=0;*x&&k<4&&b.in_pos<b.in_size;k++){ size_t a=b.in_pos; xz_dec_run(*x,&b); if(a==b.in_pos) break; }
-        if(b.out_pos!=n||b.in_pos!=b.in_size){ free(o); r->bad=1; return NULL; }
+        for(int k=0;*x&&!err&&k<4&&b.in_pos<b.in_size;k++){ size_t a=b.in_pos; enum xz_ret q=xz_dec_run(*x,&b); if(q!=XZ_OK&&q!=XZ_UNSUPPORTED_CHECK&&q!=XZ_STREAM_END) err=1; if(err||a==b.in_pos) break; }
+        if(err||b.out_pos!=n||b.in_pos!=b.in_size){ free(o); r->bad=1; return NULL; }
     }
     *out=n; return o;
 }

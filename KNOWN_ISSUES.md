@@ -3,8 +3,11 @@
 ## Liên quan tới save
 
 - **Mở lại bản lưu nhanh (F1 đến F8) sẽ ghi đè save trong game.** Bản lưu nhanh chứa cả save lúc đó, nên mở bản cũ là save trên ổ đĩa quay về theo. Vì vậy launcher bắt bấm hai lần và sao lưu trước khi mở. Nếu lỡ tay, tắt game rồi vào "Save và sao lưu" để lấy lại.
-- **Sau khi game báo "Đã lưu", đợi khoảng 5 giây rồi hãy tắt máy.** melonDS ghi save ra ổ đĩa chậm hơn game vài giây. Thoát game bình thường thì không sao, chỉ mất khi máy sập nguồn hoặc bạn tắt ngang bằng Task Manager.
+- **Sau khi game báo "Đã lưu", đợi khoảng 5 giây rồi hãy tắt máy hoặc mở bản lưu nhanh.** melonDS ghi save ra ổ đĩa chậm hơn game vài giây. Thoát game bình thường thì không sao, chỉ mất khi máy sập nguồn hoặc bạn tắt ngang bằng Task Manager.
 - Bản lưu nhanh không dùng chung được giữa các bản dịch khác nhau. Trước khi lên bản mới, hãy lưu ở menu Nhật Ký trong game.
+
+- Launcher nhận ra save hỏng nhờ dung lượng và dấu hiệu nhận dạng. Save bị hỏng vài byte ở giữa có thể vẫn lọt qua. Vì vậy launcher giữ nhiều bản cũ.
+- Nếu đồng hồ máy từng chạy sai về tương lai, ngày ghi trên các bản sao lưu sau đó có thể lệch. Thứ tự cũ mới vẫn đúng.
 
 ## Hiển thị
 
@@ -14,6 +17,7 @@
 ## Windows
 
 - File chạy chưa có chữ ký số nên SmartScreen có thể hiện cảnh báo. Xem cách đối chiếu mã SHA-256 trong README.
+- Thư mục chứa launcher không được quá dài (khoảng 190 ký tự). Để ở Desktop hoặc ổ D là ổn.
 - Một số phần mềm diệt virus có thể nhận nhầm. Nếu gặp, hãy mở Issue kèm tên phần mềm và tên cảnh báo, hoặc dùng file `.xdelta`.
 
 ## Chưa kiểm chứng đủ

@@ -19,6 +19,7 @@
 #define TITLE L"Golden Sun: Dark Dawn - Việt hoá"
 
 static wchar_t root[MAXP]; // thư mục chứa launcher
+typedef wchar_t fname[MAX_PATH];
 
 static void join(wchar_t *o, const wchar_t *a, const wchar_t *b){ _snwprintf(o, MAXP-1, L"%ls\\%ls", a, b); o[MAXP-1]=0; }
 
@@ -53,7 +54,10 @@ static BOOL write_atomic(const wchar_t *p, const void *d, DWORD n, BOOL replace)
     HANDLE h=CreateFileW(t, GENERIC_WRITE, 0, NULL, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL); if(h==INVALID_HANDLE_VALUE) return FALSE;
     DWORD w=0; BOOL ok=WriteFile(h, d, n, &w, NULL) && w==n && FlushFileBuffers(h); CloseHandle(h);
     if(ok){ DWORD m; BYTE *b=readall(t, n, &m); ok=b && m==n && !memcmp(b, d, n); free(b); }
-    if(ok) ok=MoveFileExW(t, p, MOVEFILE_WRITE_THROUGH|(replace?MOVEFILE_REPLACE_EXISTING:0));
+    // Phần mềm diệt virus hoặc OneDrive có thể giữ file trong chốc lát: thử lại tối đa khoảng 1 giây.
+    for(int k=0; ok && !MoveFileExW(t, p, MOVEFILE_WRITE_THROUGH|(replace?MOVEFILE_REPLACE_EXISTING:0)); k++){
+        DWORD e=GetLastError(); if(k<10 && (e==ERROR_ACCESS_DENIED || e==ERROR_SHARING_VIOLATION)) Sleep(100); else ok=FALSE;
+    }
     if(!ok) DeleteFileW(t);
     return ok;
 }
