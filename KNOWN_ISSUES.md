@@ -24,6 +24,6 @@
 
 - Tắt tiếng khi giữ Space, lưu nhanh và khôi phục save: đã thử trên một máy Windows, chưa có báo cáo từ các máy khác.
 - Tay cầm Xbox: gán nút theo mặc định của melonDS, chưa thử trên tay cầm thật.
-- Chưa chơi hết cốt truyện với bản 1.0.8. Phần đầu game đã được thử: hội thoại, menu, lưu, tải và một trận đánh.
+- Người dịch đã chơi lại hết cốt truyện với bản 1.0.8. Nhiệm vụ phụ và các nhánh thoại hiếm gặp có thể vẫn còn câu sót, thấy thì báo giúp.
 - Vá game trên trình duyệt điện thoại, chơi bằng Delta và melonDS Android: chưa thử trên máy thật.
 - SHA-256 của ROM gốc chưa có nguồn công bố, nên launcher nhận dạng ROM bằng SHA-1 trong danh mục No-Intro và SHA-256 của game sau khi vá.
