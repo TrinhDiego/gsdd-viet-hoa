@@ -95,6 +95,14 @@ static void t_backup_clock_back(void){ // đồng hồ máy chạy lùi: có s�
     for(int d=1;d<=25;d++){ _snwprintf(n, 127, L"Save\\Sao luu\\209901%02d-000000_x.sav", d); savefile(n, 2, (BYTE)d); }
     for(int s=101;s<=108;s++){ savefile(SAV, 2, (BYTE)s); CK(backup(rom)==BK_OK); CK(kept(s)); }
     for(int s=101;s<=108;s++) CK(kept(s));
+    CK(count(L"Save\\Sao luu\\lech-gio_2099*.sav")==25); CK(!count(L"Save\\Sao luu\\2099*.sav")); // giữ riêng, không mất
+}
+static void t_backup_clock_hour(void){ // lệch vài giờ (đổi múi giờ): bản mới xếp ngay sau bản cũ; tên có ngày vô lý bị bỏ qua
+    fresh(); CreateDirectoryW(at(L"Save\\Sao luu"), NULL); SYSTEMTIME t; FILETIME f; ULARGE_INTEGER u; GetLocalTime(&t); SystemTimeToFileTime(&t, &f); u.LowPart=f.dwLowDateTime; u.HighPart=f.dwHighDateTime; wchar_t n[128];
+    for(int i=0;i<30;i++){ u.QuadPart+=2400000000ull; f.dwLowDateTime=u.LowPart; f.dwHighDateTime=u.HighPart; FileTimeToSystemTime(&f, &t); _snwprintf(n, 127, L"Save\\Sao luu\\%04d%02d%02d-%02d%02d%02d_x.sav", t.wYear, t.wMonth, t.wDay, t.wHour, t.wMinute, t.wSecond); savefile(n, 2, (BYTE)(i+1)); }
+    savefile(L"Save\\Sao luu\\20269999-999999_x.sav", 2, 99);
+    for(int s=101;s<=108;s++){ savefile(SAV, 2, (BYTE)s); CK(backup(rom)==BK_OK); } for(int s=101;s<=108;s++) CK(kept(s));
+    CK(seed_of(L"Save\\Sao luu\\20269999-999999_x.sav")==99);
 }
 static void t_backup_same_second(void){ fresh(); for(int s=1;s<=9;s++){ savefile(SAV, 2, (BYTE)s); CK(backup(rom)==BK_OK); } for(int s=1;s<=9;s++) CK(kept(s)); }
 static void t_quickload_needs_backup(void){
@@ -160,7 +168,7 @@ static void t_cheats_locked(void){ fresh(); wchar_t p[MAXP+8]; mch_path(rom, p);
 static const struct { const char *n; void (*f)(void); } ALL[]={
     T(t_version_order), T(t_patch_ok), T(t_patch_plain), T(t_patch_corrupt), T(t_patch_truncated), T(t_patch_unknown_corrupt), T(t_patch_newer), T(t_wrong_region), T(t_bad_dump), T(t_not_game), T(t_no_rom), T(t_picks_right_rom),
     T(t_zip_deflate), T(t_zip_store), T(t_zip_corrupt), T(t_zip_truncated), T(t_zip_norom), T(t_no_space), T(t_output_tampered), T(t_output_reused), T(t_missing_patch), T(t_leftovers),
-    T(t_save_states), T(t_atomic_keeps_old), T(t_upgrade_save), T(t_decline_save), T(t_import_dsv), T(t_import_junk), T(t_never_overwrite_save), T(t_corrupt_save_warns), T(t_backup_dedupe), T(t_backup_skips_blank), T(t_backup_rotation), T(t_backup_clock_back), T(t_backup_same_second), T(t_quickload_needs_backup), T(t_offer_old_save_again), T(t_readonly_save), T(t_locked_save), T(t_patch_fuzz), T(t_zip_not_blocking), T(t_atomic_waits_for_lock),
+    T(t_save_states), T(t_atomic_keeps_old), T(t_upgrade_save), T(t_decline_save), T(t_import_dsv), T(t_import_junk), T(t_never_overwrite_save), T(t_corrupt_save_warns), T(t_backup_dedupe), T(t_backup_skips_blank), T(t_backup_rotation), T(t_backup_clock_back), T(t_backup_clock_hour), T(t_backup_same_second), T(t_quickload_needs_backup), T(t_offer_old_save_again), T(t_readonly_save), T(t_locked_save), T(t_patch_fuzz), T(t_zip_not_blocking), T(t_atomic_waits_for_lock),
     T(t_restore_ok), T(t_restore_bad_file), T(t_restore_needs_backup), T(t_backup_dir_blocked), T(t_restore_while_running), T(t_config_new), T(t_config_keeps), T(t_config_locked), T(t_cheats), T(t_cheats_locked),
 };
 int main(void){

@@ -61,10 +61,10 @@ static void cheats_save(void){
 }
 static int bkcmp(const void *a, const void *b){ const bk *x=a,*y=b; return wcscmp(y->file+y->off,x->file+x->off); }
 static void backups_load(void){
-    static const struct { const wchar_t *pre,*tag; } T[]={{L"truoc-cheat_",L"Trước khi bật cheat"},{L"truoc-khoi-phuc_",L"Trước khi khôi phục"}};
+    static const struct { const wchar_t *pre,*tag; } T[]={{L"truoc-cheat_",L"Trước khi bật cheat"},{L"truoc-khoi-phuc_",L"Trước khi khôi phục"},{L"lech-gio_",L"Đồng hồ máy sai"}};
     wchar_t q[MAXP]; join(q,root,L"Save\\Sao luu\\*.sav"); WIN32_FIND_DATAW fd; U.nb=0; HANDLE h=FindFirstFileW(q,&fd); if(h==INVALID_HANDLE_VALUE) return;
     do{
-        int off=0; const wchar_t *tag=NULL; for(int i=0;i<2;i++) if(!wcsncmp(fd.cFileName,T[i].pre,wcslen(T[i].pre))){ off=(int)wcslen(T[i].pre); tag=T[i].tag; }
+        int off=0; const wchar_t *tag=NULL; for(int i=0;i<3;i++) if(!wcsncmp(fd.cFileName,T[i].pre,wcslen(T[i].pre))){ off=(int)wcslen(T[i].pre); tag=T[i].tag; }
         int y,mo,d,hh,mm,ss; if(swscanf(fd.cFileName+off,L"%4d%2d%2d-%2d%2d%2d_",&y,&mo,&d,&hh,&mm,&ss)!=6) continue;
         bk k; memset(&k,0,sizeof k); wcscpy(k.file,fd.cFileName); k.off=off; k.tag=tag; _snwprintf(k.when,39,L"%02d/%02d/%04d   %02d:%02d",d,mo,y,hh,mm);
         if(U.nb<MAXB) U.b[U.nb++]=k; else { int o=0; for(int i=1;i<MAXB;i++) if(bkcmp(&U.b[i],&U.b[o])>0) o=i; if(bkcmp(&k,&U.b[o])<0) U.b[o]=k; } // quá nhiều thì bỏ bản cũ nhất khỏi danh sách hiện ra

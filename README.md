@@ -47,7 +47,7 @@ Không cần tắt phần mềm diệt virus. Nếu chưa yên tâm, dùng file 
 ## Save của bạn
 
 - Mỗi lần bạn lưu trong game, launcher giữ thêm một bản. Lỡ hỏng thì vào **Save và sao lưu** để lấy lại.
-- Khôi phục, bật cheat hay lên bản dịch mới đều giữ lại save đang có trước. Không giữ được thì launcher dừng lại và báo.
+- Khôi phục, bật cheat hay lên bản dịch mới đều giữ lại save đang có trước. Không giữ được thì launcher báo và để bạn quyết định, không tự ghi đè.
 - Đang chơi dở trên DeSmuME? Đặt file `.dsv` cạnh launcher trước lần chơi đầu, launcher sẽ hỏi rồi chuyển giúp.
 
 Có hai điều nên biết về bản lưu nhanh và lúc tắt máy, ghi trong [KNOWN_ISSUES.md](KNOWN_ISSUES.md).

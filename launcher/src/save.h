@@ -35,8 +35,15 @@ static BOOL backup_dir(wchar_t *d){ join(d, root, L"Save\\Sao luu"); CreateDirec
 #define KEEP_DAYS 14 // cộng thêm bản cuối của mỗi ngày, trong 14 ngày chơi gần nhất
 enum { BK_FAIL, BK_NONE, BK_OK, BK_BAD }; // NONE: chưa có gì để giữ, BAD: save đang hỏng
 static int name_cmp(const void *a, const void *b){ return wcscmp(a, b); }
+// Ngày giờ ở đầu tên bản tự sao lưu. Trả về 0 nếu không đọc được.
+static ULONGLONG name_time(const wchar_t *s){
+    SYSTEMTIME t; memset(&t, 0, sizeof t); int y, mo, d, h, m, c; FILETIME f;
+    if(swscanf(s, L"%4d%2d%2d-%2d%2d%2d", &y, &mo, &d, &h, &m, &c)!=6) return 0;
+    t.wYear=(WORD)y; t.wMonth=(WORD)mo; t.wDay=(WORD)d; t.wHour=(WORD)h; t.wMinute=(WORD)m; t.wSecond=(WORD)c;
+    return SystemTimeToFileTime(&t, &f)?((ULONGLONG)f.dwHighDateTime<<32)|f.dwLowDateTime:0;
+}
 // Tên dạng 20261227-101500_... là bản tự sao lưu. Các bản giữ riêng (truoc-cheat_...) không bị dọn.
-static BOOL is_auto(const wchar_t *s){ if(wcslen(s)<17 || s[8]!=L'-' || s[15]!=L'_') return FALSE; for(int i=0;i<15;i++) if(i!=8 && (s[i]<L'0' || s[i]>L'9')) return FALSE; return TRUE; }
+static BOOL is_auto(const wchar_t *s){ if(wcslen(s)<17 || s[8]!=L'-' || s[15]!=L'_') return FALSE; for(int i=0;i<15;i++) if(i!=8 && (s[i]<L'0' || s[i]>L'9')) return FALSE; return name_time(s)!=0; }
 
 // Danh sách bản tự sao lưu, cũ trước mới sau. Tên bắt đầu bằng ngày giờ nên xếp theo tên là đủ.
 static fname *backup_list(const wchar_t *d, int *cnt){
@@ -54,13 +61,6 @@ static void backup_prune(const wchar_t *d, const wchar_t *fresh){
     for(int i=c-1;i>=0;i--){ BOOL last=wcsncmp(v[i], day, 8)!=0; if(last){ wcsncpy(day, v[i], 8); day[8]=0; days++; } if(c-1-i<KEEP || (last && days<=KEEP_DAYS) || !wcscmp(v[i], fresh)) continue; join(p, d, v[i]); DeleteFileW(p); }
     free(v);
 }
-// Ngày giờ ở đầu tên bản tự sao lưu. Trả về 0 nếu không đọc được.
-static ULONGLONG name_time(const wchar_t *s){
-    SYSTEMTIME t; memset(&t, 0, sizeof t); int y, mo, d, h, m, c; FILETIME f;
-    if(swscanf(s, L"%4d%2d%2d-%2d%2d%2d", &y, &mo, &d, &h, &m, &c)!=6) return 0;
-    t.wYear=(WORD)y; t.wMonth=(WORD)mo; t.wDay=(WORD)d; t.wHour=(WORD)h; t.wMinute=(WORD)m; t.wSecond=(WORD)c;
-    return SystemTimeToFileTime(&t, &f)?((ULONGLONG)f.dwHighDateTime<<32)|f.dwLowDateTime:0;
-}
 // Ghi một bản vào "Sao luu" với tên <prefix><ngày giờ>_<tên game>.sav. Trùng giây thì lùi sang giây sau.
 // after: tên bản mới nhất đang có. Đồng hồ máy chạy lùi thì bản mới vẫn được xếp sau bản đó.
 static BOOL backup_put(const wchar_t *prefix, const wchar_t *rom, const BYTE *a, DWORD n, const wchar_t *after, wchar_t *made){
@@ -74,6 +74,14 @@ static BOOL backup_put(const wchar_t *prefix, const wchar_t *rom, const BYTE *a,
     }
     return FALSE;
 }
+// Bản mang ngày muộn hơn hiện tại trên một ngày là do đồng hồ máy từng chạy sai. Đổi tên để giữ riêng,
+// không bị dọn và không làm lệch thứ tự các bản mới. Trả về TRUE nếu có đổi tên.
+static BOOL backup_future(const wchar_t *d, fname *v, int c){
+    SYSTEMTIME t; FILETIME ft; GetLocalTime(&t); SystemTimeToFileTime(&t, &ft); BOOL r=FALSE; wchar_t a[MAXP], b[MAXP], nm[MAXP];
+    ULONGLONG lim=(((ULONGLONG)ft.dwHighDateTime<<32)|ft.dwLowDateTime)+864000000000ull;
+    for(int i=c-1;i>=0 && name_time(v[i])>lim;i--){ join(a, d, v[i]); _snwprintf(nm, MAXP-1, L"lech-gio_%ls", v[i]); nm[MAXP-1]=0; join(b, d, nm); r|=MoveFileW(a, b); }
+    return r;
+}
 // Lưu một bản nếu save có tiến trình và khác bản gần nhất. Save trống hoặc hỏng không được đẩy bản tốt ra khỏi danh sách.
 static int backup(const wchar_t *rom){
     wchar_t sv[MAXP+8], d[MAXP], p[MAXP]; save_path(rom, sv); DWORD n, m; if(!isfile(sv)) return BK_NONE;
@@ -81,7 +89,8 @@ static int backup(const wchar_t *rom){
     int s=save_state(a, n); if(s!=SV_OK){ free(a); return s==SV_BAD?BK_BAD:BK_NONE; }
     int c, r=BK_FAIL;
     if(backup_dir(d)){
-        fname *v=backup_list(d, &c); BOOL same=FALSE; if(c){ join(p, d, v[c-1]); BYTE *b=readall(p, 16*1024*1024, &m); same=b && m==n && !memcmp(a, b, n); free(b); }
+        fname *v=backup_list(d, &c); if(backup_future(d, v, c)){ free(v); v=backup_list(d, &c); }
+        BOOL same=FALSE; if(c){ join(p, d, v[c-1]); BYTE *b=readall(p, 16*1024*1024, &m); same=b && m==n && !memcmp(a, b, n); free(b); }
         fname made={0}; if(same) r=BK_OK; else if(backup_put(L"", rom, a, n, c?v[c-1]:NULL, made)){ r=BK_OK; backup_prune(d, made); }
         free(v);
     }

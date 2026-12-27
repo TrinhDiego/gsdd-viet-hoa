@@ -7,7 +7,7 @@
 - Bản lưu nhanh không dùng chung được giữa các bản dịch khác nhau. Trước khi lên bản mới, hãy lưu ở menu Nhật Ký trong game.
 
 - Launcher nhận ra save hỏng nhờ dung lượng và dấu hiệu nhận dạng. Save bị hỏng vài byte ở giữa có thể vẫn lọt qua. Vì vậy launcher giữ nhiều bản cũ.
-- Nếu đồng hồ máy từng chạy sai về tương lai, ngày ghi trên các bản sao lưu sau đó có thể lệch. Thứ tự cũ mới vẫn đúng.
+- Nếu đồng hồ máy từng chạy sai, các bản sao lưu ghi ngày trong tương lai được đánh dấu "Đồng hồ máy sai" và giữ riêng. Launcher không tự dọn chúng, bạn xoá tay khi không cần.
 
 ## Hiển thị
 
@@ -17,7 +17,7 @@
 ## Windows
 
 - File chạy chưa có chữ ký số nên SmartScreen có thể hiện cảnh báo. Xem cách đối chiếu mã SHA-256 trong README.
-- Thư mục chứa launcher không được quá dài (khoảng 190 ký tự). Để ở Desktop hoặc ổ D là ổn.
+- Thư mục chứa launcher không được quá dài (khoảng 160 ký tự). Để ở Desktop hoặc ổ D là ổn.
 - Một số phần mềm diệt virus có thể nhận nhầm. Nếu gặp, hãy mở Issue kèm tên phần mềm và tên cảnh báo, hoặc dùng file `.xdelta`.
 
 ## Chưa kiểm chứng đủ

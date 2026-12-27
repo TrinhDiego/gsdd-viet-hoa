@@ -194,7 +194,7 @@ static BOOL find_game(wchar_t *rom){
     if(ret==VC_IO){ msg(MB_ICONERROR, L"Không tạo được file game Việt hoá vì lỗi đọc hoặc ghi ổ đĩa.\n\nHãy thử chép cả thư mục sang chỗ khác, ví dụ Desktop, rồi mở lại."); return FALSE; }
     if(ret==VC_BADPATCH){ msg(MB_ICONERROR, L"File bản dịch bị hỏng:\n%ls\n\nHãy tải lại từ trang chính thức.", base(pf)); return FALSE; }
     if(seen){ msg(MB_ICONWARNING, L"File game chưa đúng nên chưa Việt hoá được.\n\n%ls\n\n" NEED_ROM, why_wrong()); return FALSE; }
-    if(zbad[0]){ msg(MB_ICONWARNING, L"Không lấy được game từ file zip:\n%ls\n\nFile zip bị hỏng, chép thiếu hoặc có mật khẩu. Hãy tự giải nén để lấy file .nds, rồi kéo thả file đó vào đây.", zbad); return FALSE; }
+    if(zbad[0]){ msg(MB_ICONWARNING, L"Không lấy được game từ file zip:\n%ls\n\nFile zip bị hỏng, chép thiếu, có mật khẩu hoặc đang được chương trình khác dùng. Hãy tự giải nén để lấy file .nds, rồi kéo thả file đó vào đây.", zbad); return FALSE; }
     if(bad){ msg(MB_ICONWARNING, L"File game Việt hoá bị thay đổi hoặc hỏng:\n%ls\n\nHãy đặt lại file game gốc vào thư mục này rồi bấm Chơi ngay, launcher sẽ tạo lại. Save của bạn không bị ảnh hưởng.", base(out)); return FALSE; }
     if(has(L"*.7z") || has(L"*.rar")) msg(MB_ICONINFORMATION, L"File game đang nằm trong file .7z hoặc .rar.\n\nHãy giải nén để lấy file .nds, đặt cạnh launcher rồi thử lại.");
     else msg(MB_ICONINFORMATION, L"Chưa thấy file game.\n\nHãy kéo thả file game gốc (.nds hoặc .zip) vào cửa sổ này.\n\n" NEED_ROM);
