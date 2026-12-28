@@ -4,9 +4,9 @@
 
 Bản dịch tiếng Việt của Golden Sun: Dark Dawn (Nintendo DS), kèm launcher để chơi ngay trên Windows.
 
-Phiên bản <!-- version -->1.0.8<!-- /version --> · <!-- date -->27/12/2026<!-- /date --> · Người dịch: <!-- translator -->Đạt Capoo<!-- /translator -->
+Phiên bản <!-- version -->1.0.9<!-- /version --> · <!-- date -->28/12/2026<!-- /date --> · Người dịch: <!-- translator -->Đạt Capoo<!-- /translator -->
 
-**[Tải bộ chơi cho Windows](https://github.com/TrinhDiego/gsdd-viet-hoa/releases/download/v1.0.8/GSDD_VietHoa_PC.zip)<!-- dl:pc --> · [Tải file dịch .xdelta](https://github.com/TrinhDiego/gsdd-viet-hoa/releases/download/v1.0.8/GSDD_VietHoa_v1.0.8.xdelta)<!-- dl:patch --> · [Trang web](https://trinhdiego.github.io/gsdd-viet-hoa/)**
+**[Tải bộ chơi cho Windows](https://github.com/TrinhDiego/gsdd-viet-hoa/releases/download/v1.0.9/GSDD_VietHoa_PC.zip)<!-- dl:pc --> · [Tải file dịch .xdelta](https://github.com/TrinhDiego/gsdd-viet-hoa/releases/download/v1.0.9/GSDD_VietHoa_v1.0.9.xdelta)<!-- dl:patch --> · [Trang web](https://trinhdiego.github.io/gsdd-viet-hoa/)**
 
 > Repo và bộ cài **không có file game**. Bạn cần bản USA (En,Es) lấy từ băng game của mình. Xin đừng hỏi hay đăng link ROM ở đây.
 
@@ -65,8 +65,8 @@ Gặp câu sai hoặc khó hiểu, bạn [báo ở đây](https://github.com/Tri
 | File | Mã |
 |---|---|
 | ROM gốc (USA) (En,Es), 256 MB | CRC32 `<!-- base-crc -->508420E7<!-- /base-crc -->`<br>SHA-1 `<!-- base-sha1 -->298541e857fff37c29f45c043e50d3ae7da00015<!-- /base-sha1 -->` |
-| File dịch `.xdelta` | SHA-256 `<!-- patch-sha -->f3c2ea1de9c937d1b8a3b91b13713dd367fd6c4bcc6504124d7b9f2ef48493ab<!-- /patch-sha -->` |
-| Game sau khi vá | SHA-256 `<!-- output-sha -->b07b048f5675dabe4c0e808a02928b53de6598e58e7df0e1a52a15ab51af15eb<!-- /output-sha -->` |
+| File dịch `.xdelta` | SHA-256 `<!-- patch-sha -->3a6315a9dddecb527240f171ef43d830d0c4209ce962c88894ee5fcff62bfaea<!-- /patch-sha -->` |
+| Game sau khi vá | SHA-256 `<!-- output-sha -->5f0100aceef3f83c17aae06d571181cd8d3f10c946e4d040d38a34dcbb3b5e1c<!-- /output-sha -->` |
 
 Mã của `GSDD_VietHoa_PC.zip` nằm trong `SHA256SUMS.txt` của từng bản phát hành.
 

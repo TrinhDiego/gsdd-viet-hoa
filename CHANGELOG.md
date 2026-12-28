@@ -2,6 +2,12 @@
 
 Số phiên bản đi theo bản dịch. Launcher có số riêng, hiện là 3.0.0.
 
+## 1.0.9 (28/12/2026)
+
+- Ghi tên người dịch và dòng "Miễn phí, không mua bán" ở màn chọn file save, màn đặt tên. Thêm một mục trong credit cuối game.
+- Thêm điều kiện sử dụng bản dịch.
+- Câu thoại không đổi. Save của 1.0.8 dùng tiếp được.
+
 ## 1.0.8 (27/12/2026)
 
 ### Bản dịch

@@ -109,7 +109,40 @@ def guide(v):
     return ("\ufeff" + t.replace("\r\n", "\n").replace("\n", "\r\n")).encode("utf-8")
 
 
+def check_patch(path):
+    """Launcher chỉ nhận đoạn nguồn tối đa 64 MB, Rom Patcher JS không đọc patch có nén thêm.
+    Tạo patch bằng: xdelta3 -e -9 -S none -A -s goc.nds viethoa.nds ten.xdelta (không dùng -B)."""
+    b, p = path.read_bytes(), 5
+
+    def vint():
+        nonlocal p
+        v = 0
+        while True:
+            c = b[p]
+            p += 1
+            v = v << 7 | c & 127
+            if c < 128:
+                return v
+
+    if b[:4] != b"\xd6\xc3\xc4\x00" or b[4] & 3:
+        sys.exit("%s: không phải patch xdelta dạng không nén thêm." % path.name)
+    if b[4] & 4:
+        p += vint()
+    while p < len(b):
+        kind = b[p]
+        p += 1
+        if kind & 1:
+            size = vint()
+            vint()
+            if size > 64 << 20:
+                sys.exit("%s: đoạn nguồn %d MB, vượt mức 64 MB của launcher." % (path.name, size >> 20))
+        n = vint()
+        p += n
+
+
 def pack():
+    for f in (ROOT / "patch").glob("*.xdelta"):
+        check_patch(f)
     v = info()
     p = v["patches"][0]
     patch = (ROOT / "patch" / p["file"]).read_bytes()

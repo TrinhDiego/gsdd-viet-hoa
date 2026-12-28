@@ -1,6 +1,6 @@
 {
-  "version": "1.0.8",
-  "date": "2026-12-27",
+  "version": "1.0.9",
+  "date": "2026-12-28",
   "launcher": "3.0.0",
   "translator": "Đạt Capoo",
   "repo": "TrinhDiego/gsdd-viet-hoa",
@@ -15,8 +15,13 @@
   "output_size": 268435456,
   "patches": [
     {
+      "version": "1.0.9",
+      "file": "GSDD_VietHoa_v1.0.9.xdelta",
+      "patch_sha256": "3a6315a9dddecb527240f171ef43d830d0c4209ce962c88894ee5fcff62bfaea",
+      "output_sha256": "5f0100aceef3f83c17aae06d571181cd8d3f10c946e4d040d38a34dcbb3b5e1c"
+    },
+    {
       "version": "1.0.8",
-      "file": "GSDD_VietHoa_v1.0.8.xdelta",
       "patch_sha256": "f3c2ea1de9c937d1b8a3b91b13713dd367fd6c4bcc6504124d7b9f2ef48493ab",
       "output_sha256": "b07b048f5675dabe4c0e808a02928b53de6598e58e7df0e1a52a15ab51af15eb"
     },

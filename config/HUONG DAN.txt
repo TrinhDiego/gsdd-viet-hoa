@@ -93,5 +93,5 @@ THƯỜNG GẶP
 - Muốn về cài đặt ban đầu: xoá file melonDS\portable\melonDS.toml.
 - Đã quen tự patch: dùng file .xdelta với xdelta hoặc Rom Patcher JS như cũ.
 
-Bản dịch của người hâm mộ, phi lợi nhuận, không liên quan đến Nintendo hay Camelot.
+Bản dịch của người hâm mộ, miễn phí, không liên quan đến Nintendo hay Camelot.
 Giả lập melonDS 1.1 của melonDS team, giấy phép GPL v3 (xem thư mục melonDS).
