@@ -11,6 +11,10 @@ on:
         description: Tạo bản Release nháp sau khi kiểm thử đạt
         type: boolean
         default: false
+      cong_khai:
+        description: Công khai luôn, không để nháp (phải tích cả ô trên)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -87,7 +91,7 @@ jobs:
   # Bấm Run workflow có tích ô phát hành, hoặc đẩy tag v*, thì tạo bản phát hành ở dạng NHÁP.
   # Chủ repo xem lại rồi mới bấm Publish. Nếu chưa có tag thì GitHub tạo tag lúc Publish.
   draft-release:
-    if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.phat_hanh && github.ref == 'refs/heads/main')
+    if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.phat_hanh && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/ban-')))
     needs: [build, test-windows]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -105,8 +109,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
+          CONG_KHAI: ${{ inputs.cong_khai }}
         run: |
           TAG="v$(python3 -c 'import json; print(json.load(open("version.json"))["version"])')"
           if [ "$GITHUB_REF_TYPE" = tag ]; then test "$GITHUB_REF_NAME" = "$TAG"; fi
           (cd dist && sha256sum -c SHA256SUMS.txt)
-          gh release create "$TAG" dist/GSDD_VietHoa_PC.zip dist/*.xdelta dist/SHA256SUMS.txt --draft --target "$GITHUB_SHA" --title "Bản ${TAG#v}" --notes-file dist/RELEASE_NOTES.md
+          if [ "$CONG_KHAI" = true ]; then NHAP=false; else NHAP=true; fi
+          gh release create "$TAG" dist/GSDD_VietHoa_PC.zip dist/*.xdelta dist/SHA256SUMS.txt "--draft=$NHAP" --target "$GITHUB_SHA" --title "Bản ${TAG#v}" --notes-file dist/RELEASE_NOTES.md

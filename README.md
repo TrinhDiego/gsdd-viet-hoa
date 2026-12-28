@@ -97,8 +97,8 @@ python3 tests/run_tests.py run     # cần Windows hoặc Wine
 
 1. Thay file trong `patch/`, sửa `version.json`, viết mục mới trong `CHANGELOG.md`.
 2. Chạy `python3 tools/build.py sync` để cập nhật README và trang web.
-3. Đẩy lên `main`, đợi GitHub Actions chạy xanh.
-4. Vào **Actions > Build và kiểm thử > Run workflow**, tích ô tạo bản Release nháp. Đẩy tag `v1.0.9` cũng cho kết quả như vậy.
+3. Đẩy lên một nhánh tên `ban-…`, ví dụ `ban-1.0.9`. Chỉ gộp vào `main` sau khi đã Publish, để link trên trang web không trỏ tới file chưa có.
+4. Vào **Actions > Build và kiểm thử > Run workflow**, chọn nhánh đó, tích ô tạo bản Release nháp. Tích thêm ô công khai thì bỏ qua bước 5. Đẩy tag `v1.0.9` cũng cho kết quả như vậy.
 5. Xem lại bản nháp rồi bấm Publish.
 </details>
 
