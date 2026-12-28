@@ -104,6 +104,8 @@ python3 tests/run_tests.py run     # cần Windows hoặc Wine
 
 ## Giấy phép
 
+**Bản dịch:** miễn phí, cứ chia sẻ link. Không bán, không xoá tên người dịch, muốn đăng lại file thì hỏi trước. Xem [điều kiện sử dụng](DIEU_KIEN_SU_DUNG.md).
+
 Mã nguồn của dự án dùng [giấy phép MIT](LICENSE). Giấy phép này không áp dụng cho bản dịch, ảnh trong game, logo và thành phần của bên thứ ba, xem [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 Đây là bản dịch miễn phí của người hâm mộ, không liên quan đến Nintendo hay Camelot.

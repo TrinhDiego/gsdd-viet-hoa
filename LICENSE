@@ -30,7 +30,8 @@ bao.webp).
 
 KHÔNG áp dụng cho:
 - patch/*.xdelta: bản dịch phái sinh từ Golden Sun: Dark Dawn. Dự án không sở
-  hữu trò chơi nên không thể cấp phép phần này.
+  hữu trò chơi nên không thể cấp phép phần này. Mong muốn của người dịch về
+  việc chia sẻ: xem DIEU_KIEN_SU_DUNG.md.
 - Ảnh chụp trong game ở docs/img/game-*.webp: thuộc về chủ sở hữu trò chơi.
 - Logo mèo Xiêm (assets/logo.png và các bản thu nhỏ): (c) Đạt Capoo, giữ toàn
   quyền. Bản fork xin dùng logo khác.
